@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ujang — iteration 4 (unified, light)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="light">
+    <!-- Fixed WebGL canvas draws behind everything -->
+    <canvas id="webgl"></canvas>
+
+    <!-- Design-iteration switcher -->
+    <nav class="iterations">
+      <a href="/">01 · dark</a>
+      <a href="/v2.html">02 · light</a>
+      <a href="/v3.html">03 · unified</a>
+      <a href="/v4.html" class="active">04 · unified light</a>
+    </nav>
+
+    <!-- Loader -->
+    <div id="loader">
+      <div class="loader-inner">
+        <img class="mark mark-loader" src="/ujang-mark.png" alt="" />
+        <span class="loader-word" data-scramble>UJANG</span>
+        <div class="loader-bar"><i></i></div>
+      </div>
+    </div>
+
+    <!-- Scroll narrative. Each .scene is one beat; height gives us scroll room. -->
+    <main id="scroll">
+      <header class="nav">
+        <div class="brand">
+          <img class="mark mark-nav" src="/ujang-mark.png" alt="Ujang" />
+          <span class="wordmark" data-scramble>UJANG</span>
+        </div>
+        <span class="nav-tag">the support layer</span>
+      </header>
+
+      <section class="scene" data-scene="0">
+        <div class="scene-copy center">
+          <h1 class="display" data-scramble>Ujang</h1>
+          <p class="lede">The AI layer beneath what you build.</p>
+          <p class="scroll-hint">scroll</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="1">
+        <div class="scene-copy">
+          <span class="eyebrow">01</span>
+          <h2 class="headline" data-scramble>You're building something.</h2>
+          <p class="body">A company. A product. Momentum that deserves to keep climbing.</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="2">
+        <div class="scene-copy">
+          <span class="eyebrow">02</span>
+          <h2 class="headline" data-scramble>Everything is a node.</h2>
+          <p class="body">People, documents, decisions, transactions — each a distinct entity Ujang keeps track of.</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="3">
+        <div class="scene-copy">
+          <span class="eyebrow">03</span>
+          <h2 class="headline" data-scramble>Meaning lives in the connections.</h2>
+          <p class="body">Ujang records how things relate — why, how, and how those relationships change over time.</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="4">
+        <div class="scene-copy">
+          <span class="eyebrow">04</span>
+          <h2 class="headline" data-scramble>And it grows with you.</h2>
+          <p class="body">The graph extends as you do — memory that compounds instead of scattering.</p>
+        </div>
+      </section>
+
+      <section class="scene" data-scene="5">
+        <div class="scene-copy center">
+          <h2 class="display" data-scramble>Build like you have a company behind you.</h2>
+          <a class="cta" href="mailto:ujang@suar.earth">Bring Ujang in →</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/v4.js"></script>
+  </body>
+</html>

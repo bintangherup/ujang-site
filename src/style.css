@@ -1,0 +1,202 @@
+:root {
+  --bg: #05070d;
+  --fg: #eaf2ff;
+  --muted: #6f7f9b;
+  --accent: #6ea8ff;
+  --font: "Neue Haas", "Helvetica Neue", Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* Iteration 2 — light theme overrides */
+body.light {
+  --bg: #ffffff;
+  --fg: #0b0d12;
+  --muted: #5a616e;
+  --accent: #1c1c1c;
+}
+
+/* Iteration 3 — black & white. Copy uses difference blend so it auto-inverts:
+   white over the black backdrop, black over the bright particle orb. */
+body.mono {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: #dcdcdc;
+  --accent: #ffffff;
+}
+body.mono .scene-copy { mix-blend-mode: difference; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+#webgl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+}
+
+/* ---------- Loader ---------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.9s ease;
+}
+#loader.done { opacity: 0; pointer-events: none; }
+.loader-inner { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.loader-word {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  font-weight: 500;
+}
+.loader-bar { width: 180px; height: 1px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; width: 0%; background: var(--accent); }
+
+/* ---------- Scroll layout ---------- */
+#scroll { position: relative; z-index: 2; }
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem clamp(1.2rem, 4vw, 3rem);
+  mix-blend-mode: difference;
+}
+.brand { display: flex; align-items: center; gap: 0.55rem; }
+img.mark { display: block; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.mark-nav { width: 40px; height: 40px; flex: none; }
+.wordmark { letter-spacing: 0.35em; font-weight: 600; font-size: 0.95rem; padding-left: 0.35em; }
+.nav-tag { color: var(--fg); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.7; }
+
+.mark-loader { width: 104px; height: 104px; }
+
+/* off-white sketch is for dark grounds; on the light iteration, invert to ink */
+body.light .mark { filter: invert(1) brightness(0.85); }
+
+/* alive at rest: a barely-there breath (no rotation) */
+img.mark { animation: markBreath 11s ease-in-out infinite; transform-origin: center; }
+@keyframes markBreath {
+  0%, 100% { opacity: 0.94; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) { img.mark { animation: none; } }
+
+/* difference blend looks great on dark but muddies text on white */
+body.light .nav { mix-blend-mode: normal; }
+body.light .nav .brand, body.light .nav .nav-tag { color: var(--fg); }
+
+/* ---------- Iteration switcher ---------- */
+.iterations {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  z-index: 30;
+  display: flex;
+  gap: 0.5rem;
+  mix-blend-mode: difference;
+}
+body.light .iterations { mix-blend-mode: normal; }
+.iterations a {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.iterations a:hover { color: var(--fg); }
+.iterations a.active { color: var(--fg); border-color: var(--fg); }
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.4rem, 8vw, 10rem);
+  position: relative;
+}
+.scene[data-scene="0"], .scene[data-scene="5"] { justify-content: center; text-align: center; }
+
+.scene-copy { max-width: 640px; opacity: 0; }
+.scene-copy.center { max-width: 900px; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  margin-bottom: 1.4rem;
+}
+.display {
+  font-size: clamp(3rem, 11vw, 8rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.headline {
+  font-size: clamp(2rem, 5.5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.lede {
+  margin-top: 1.6rem;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.body {
+  margin-top: 1.4rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 46ch;
+}
+.scroll-hint {
+  margin-top: 3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.25; } 50% { opacity: 0.8; } }
+
+.cta {
+  display: inline-block;
+  margin-top: 2.4rem;
+  padding: 0.95rem 1.8rem;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.cta:hover { background: var(--accent); border-color: var(--accent); color: #04121f; transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { animation: none; }
+}

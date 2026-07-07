@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ujang — mark lab</title>
+    <style>
+      :root { --bg: #1a1d21; --ink: #ede7db; --muted: #8a8f97; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Helvetica Neue", Inter, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding: 3rem clamp(1rem, 4vw, 4rem) 5rem;
+      }
+      header { max-width: 720px; margin-bottom: 3rem; }
+      h1 { font-weight: 500; letter-spacing: 0.02em; font-size: 1.4rem; }
+      header p { color: var(--muted); margin-top: 0.8rem; line-height: 1.6; font-size: 0.92rem; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      .card {
+        background: #16181c;
+        border: 1px solid #262a30;
+        border-radius: 14px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .card h2 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+      .card .desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; min-height: 2.4em; }
+      .stage { aspect-ratio: 1; display: grid; place-items: center; }
+      .stage svg { width: 100%; height: 100%; display: block; }
+      /* favicon-size legibility row */
+      .sizes { display: flex; align-items: center; gap: 1.2rem; border-top: 1px solid #262a30; padding-top: 1rem; }
+      .sizes .lab { font-size: 0.68rem; color: var(--muted); }
+      .sizes .swatch { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+      .sizes .swatch span { font-size: 0.6rem; color: var(--muted); }
+      .sizes svg { display: block; }
+      /* one on-light swatch to check dark-on-light */
+      .light { background: #ede7db; border-radius: 6px; }
+      footer { margin-top: 3rem; color: var(--muted); font-size: 0.8rem; }
+      a { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>UJANG — mark lab</h1>
+      <p>
+        Native SVG, hand-built. Five irregular contour lines, a small off-centre core, a healed
+        scar on the left (ring 2 — the “Journal” line), and a gap opening toward the lower-right.
+        Breathing at rest, core still, scar fixed — never rotates. Three tunings below vary
+        <em>spacing rhythm</em>, <em>scar prominence</em>, and <em>gap width</em>. Each card also
+        shows the mark at favicon sizes (48 / 24 / 16 px) and once dark-on-light.
+      </p>
+    </header>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      Two-second test: does it feel <em>layered, calm, quietly turned toward you</em> — without
+      reading as a spinner, tech circles, wood slice, target, or eye?
+    </footer>
+
+    <script type="module">
+      import { createMark, BASE } from "/src/mark.js";
+
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+
+      // Variant A — the base tuning
+      const A = clone(BASE);
+
+      // Variant B — prominent scar, tighter gap, tighter inner spacing
+      const B = clone(BASE);
+      B.gapWidthDeg = 26;
+      B.scarDepth = 15;
+      B.scarWidthDeg = 46;
+      B.rings[0].r = 32; B.rings[1].r = 45; B.rings[2].r = 55; B.rings[3].r = 68; B.rings[4].r = 82;
+
+      // Variant C — wide gap, subtle scar, airier spacing
+      const C = clone(BASE);
+      C.gapWidthDeg = 48;
+      C.scarDepth = 7;
+      C.scarWidthDeg = 58;
+      C.rings[0].r = 30; C.rings[1].r = 44; C.rings[2].r = 56; C.rings[3].r = 71; C.rings[4].r = 86;
+
+      const variants = [
+        { name: "A · base", desc: "Balanced spacing, medium scar, medium gap. The default reading.", cfg: A },
+        { name: "B · pronounced", desc: "Tighter gap + deeper scar. The event reads harder; more ‘incident’.", cfg: B },
+        { name: "C · airy", desc: "Wider gap + subtle scar + looser rings. Calmer, more open / reachable.", cfg: C },
+      ];
+
+      const instances = [];
+      const grid = document.getElementById("grid");
+
+      for (const v of variants) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h2>${v.name}</h2>
+          <div class="desc">${v.desc}</div>
+          <div class="stage"><svg></svg></div>
+          <div class="sizes">
+            <span class="lab">favicon</span>
+            <div class="swatch"><svg width="48" height="48"></svg><span>48</span></div>
+            <div class="swatch"><svg width="24" height="24"></svg><span>24</span></div>
+            <div class="swatch"><svg width="16" height="16"></svg><span>16</span></div>
+            <div class="swatch"><svg class="light" width="40" height="40"></svg><span>on light</span></div>
+          </div>`;
+        grid.appendChild(card);
+
+        // big animated mark
+        instances.push(createMark(card.querySelector(".stage svg"), v.cfg));
+        // size previews (also animated — cheap)
+        card.querySelectorAll(".sizes .swatch svg").forEach((svg) => {
+          const cfg = clone(v.cfg);
+          if (svg.classList.contains("light")) cfg.stroke = cfg.coreColor = "#1a1d21"; // dark-on-light
+          instances.push(createMark(svg, cfg));
+        });
+      }
+
+      function loop() {
+        const now = performance.now() / 1000;
+        for (const m of instances) m.update(now);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+node_modules
+dist
+.vercel
+*.log
+.DS_Store
+Thumbs.db
+
+# generated preview (regenerate with tools/diag.py)
+tools/preview_on_dark.png
